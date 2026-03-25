@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Details App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    h1 {
+      margin-bottom: 12px;
+    }
+
+    form {
+      border: 1px solid #ddd;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input,
+    textarea,
+    button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    .muted {
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Store Details</h1>
+
+  <form method="post" action="/">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" required />
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required />
+
+    <label for="note">Note</label>
+    <textarea id="note" name="note" rows="3" placeholder="Optional"></textarea>
+
+    <button type="submit">Save</button>
+  </form>
+
+  <h2>Recent Records</h2>
+  {% if records %}
+    {% for record in records %}
+      <div class="card">
+        <div><strong>{{ record.get('name', 'N/A') }}</strong></div>
+        <div>{{ record.get('email', 'N/A') }}</div>
+        {% if record.get('note') %}
+          <div class="muted">{{ record.get('note') }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="muted">No records yet.</p>
+  {% endif %}
+</body>
+</html>
